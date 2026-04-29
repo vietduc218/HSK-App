@@ -22,7 +22,12 @@ type Question = {
 };
 
 function shuffleArray<T>(array: T[]): T[] {
-  return [...array].sort(() => Math.random() - 0.5);
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
 }
 
 export function QuizClient({ words, level }: QuizClientProps) {
@@ -38,8 +43,10 @@ export function QuizClient({ words, level }: QuizClientProps) {
 
   useEffect(() => {
     const generateQuestions = () => {
-      const shuffledWords = shuffleArray(words);
-      const quizQuestions = shuffledWords.map((correctWord) => {
+      // Take a random subset of 10 words for the quiz
+      const quizWords = shuffleArray(words).slice(0, 10);
+
+      const quizQuestions = quizWords.map((correctWord) => {
         const otherWords = words.filter((w) => w.id !== correctWord.id);
         const wrongOptions = shuffleArray(otherWords)
           .slice(0, 3)
@@ -51,9 +58,12 @@ export function QuizClient({ words, level }: QuizClientProps) {
           correctAnswer: correctWord.meaning,
         };
       });
-      setQuestions(generateQuestions.length > 10 ? quizQuestions.slice(0, 10) : quizQuestions);
+      setQuestions(quizQuestions);
     };
-    generateQuestions();
+
+    if (words && words.length > 0) {
+      generateQuestions();
+    }
   }, [words]);
 
   const handleAnswer = (answer: string) => {
