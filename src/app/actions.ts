@@ -1,9 +1,15 @@
 "use server";
 
 import { generateAdvancedExamples } from "@/ai/flows/generate-advanced-examples";
+import {
+  generateTranslationChallenge,
+  evaluateTranslationAttempt,
+  type GenerateTranslationChallengeInput,
+  type EvaluateTranslationAttemptInput,
+} from "@/ai/flows/translation-flow";
 import { z } from "zod";
 
-const inputSchema = z.object({
+const hskWordSchema = z.object({
   chineseCharacter: z.string(),
   pinyin: z.string(),
   vietnameseMeaning: z.string(),
@@ -14,7 +20,7 @@ export async function getAiExamples(input: {
   pinyin: string;
   vietnameseMeaning: string;
 }) {
-  const validatedInput = inputSchema.safeParse(input);
+  const validatedInput = hskWordSchema.safeParse(input);
   if (!validatedInput.success) {
     throw new Error("Invalid input");
   }
@@ -30,6 +36,64 @@ export async function getAiExamples(input: {
     return {
       success: false,
       error: "Không thể tạo ví dụ. Vui lòng thử lại.",
+    };
+  }
+}
+
+// New actions for translation mode
+const generateChallengeSchema = z.object({
+  topic: z.string(),
+  level: z.string(),
+});
+
+export async function getTranslationChallenge(
+  input: GenerateTranslationChallengeInput
+) {
+  const validatedInput = generateChallengeSchema.safeParse(input);
+  if (!validatedInput.success) {
+    throw new Error("Invalid input for generating translation challenge");
+  }
+
+  try {
+    const result = await generateTranslationChallenge(validatedInput.data);
+    return { success: true, ...result };
+  } catch (error) {
+    console.error("AI translation challenge generation failed:", error);
+    return {
+      success: false,
+      error: "Không thể tạo nội dung dịch. Vui lòng thử lại.",
+    };
+  }
+}
+
+const evaluateTranslationSchema = z.object({
+  chineseText: z.string(),
+  userTranslation: z.string(),
+});
+
+export async function getTranslationEvaluation(
+  input: EvaluateTranslationAttemptInput
+) {
+  const validatedInput = evaluateTranslationSchema.safeParse(input);
+  if (!validatedInput.success) {
+    throw new Error("Invalid input for evaluating translation");
+  }
+
+  if (validatedInput.data.userTranslation.trim() === "") {
+    return {
+      success: false,
+      error: "Bản dịch không được để trống.",
+    };
+  }
+
+  try {
+    const result = await evaluateTranslationAttempt(validatedInput.data);
+    return { success: true, ...result };
+  } catch (error) {
+    console.error("AI translation evaluation failed:", error);
+    return {
+      success: false,
+      error: "Không thể chấm điểm bản dịch. Vui lòng thử lại.",
     };
   }
 }
