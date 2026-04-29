@@ -1,0 +1,12 @@
+[
+  { "id": 1, "hanzi": "爱", "pinyin": "ài", "meaning": "yêu", "example": { "hanzi": "我爱你。", "pinyin": "Wǒ ài nǐ.", "meaning": "Anh yêu em." } },
+  { "id": 2, "hanzi": "八", "pinyin": "bā", "meaning": "số 8", "example": { "hanzi": "他有八个苹果。", "pinyin": "Tā yǒu bā gè píngguǒ.", "meaning": "Anh ấy có tám quả táo." } },
+  { "id": 3, "hanzi": "爸爸", "pinyin": "bàba", "meaning": "bố", "example": { "hanzi": "我爸爸是医生。", "pinyin": "Wǒ bàba shì yīshēng.", "meaning": "Bố tôi là bác sĩ." } },
+  { "id": 4, "hanzi": "杯子", "pinyin": "bēizi", "meaning": "cốc, ly", "example": { "hanzi": "杯子里有茶。", "pinyin": "Bēizi lǐ yǒu chá.", "meaning": "Trong cốc có trà." } },
+  { "id": 5, "hanzi": "北京", "pinyin": "Běijīng", "meaning": "Bắc Kinh", "example": { "hanzi": "我住在北京。", "pinyin": "Wǒ zhù zài Běijīng.", "meaning": "Tôi sống ở Bắc Kinh." } },
+  { "id": 6, "hanzi": "不", "pinyin": "bù", "meaning": "không", "example": { "hanzi": "我不是学生。", "pinyin": "Wǒ bú shì xuésheng.", "meaning": "Tôi không phải là học sinh." } },
+  { "id": 7, "hanzi": "菜", "pinyin": "cài", "meaning": "món ăn, rau", "example": { "hanzi": "我喜欢吃中国菜。", "pinyin": "Wǒ xǐhuan chī Zhōngguó cài.", "meaning": "Tôi thích ăn món ăn Trung Quốc." } },
+  { "id": 8, "hanzi": "茶", "pinyin": "chá", "meaning": "trà", "example": { "hanzi": "请喝杯茶。", "pinyin": "Qǐng hē bēi chá.", "meaning": "Mời uống chén trà." } },
+  { "id": 9, "hanzi": "吃", "pinyin": "chī", "meaning": "ăn", "example": { "hanzi": "你喜欢吃什么？", "pinyin": "Nǐ xǐhuan chī shénme?", "meaning": "Bạn thích ăn gì?" } },
+  { "id": 10, "hanzi": "出租车", "pinyin": "chūzūchē", "meaning": "taxi", "example": { "hanzi": "我们坐出租车去机场。", "pinyin": "Wǒmen zuò chūzūchē qù jīchǎng.", "meaning": "Chúng tôi đi taxi ra sân bay." } }
+]

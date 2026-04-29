@@ -1,0 +1,12 @@
+[
+  { "id": 301, "hanzi": "阿姨", "pinyin": "āyí", "meaning": "cô, dì", "example": { "hanzi": "阿姨，你好。", "pinyin": "Āyí, nǐ hǎo.", "meaning": "Chào cô ạ." } },
+  { "id": 302, "hanzi": "啊", "pinyin": "a", "meaning": "a (thán từ)", "example": { "hanzi": "啊，太美了！", "pinyin": "A, tài měi le!", "meaning": "A, đẹp quá!" } },
+  { "id": 303, "hanzi": "矮", "pinyin": "ǎi", "meaning": "thấp, lùn", "example": { "hanzi": "他比我矮。", "pinyin": "Tā bǐ wǒ ǎi.", "meaning": "Anh ấy thấp hơn tôi." } },
+  { "id": 304, "hanzi": "爱好", "pinyin": "àihào", "meaning": "sở thích", "example": { "hanzi": "我的爱好是看书。", "pinyin": "Wǒ de àihào shì kànshū.", "meaning": "Sở thích của tôi là đọc sách." } },
+  { "id": 305, "hanzi": "安静", "pinyin": "ānjìng", "meaning": "yên tĩnh", "example": { "hanzi": "请安静。", "pinyin": "Qǐng ānjìng.", "meaning": "Xin hãy yên tĩnh." } },
+  { "id": 306, "hanzi": "把", "pinyin": "bǎ", "meaning": "đem, cầm", "example": { "hanzi": "请把门关上。", "pinyin": "Qǐng bǎ mén guānshàng.", "meaning": "Làm ơn đóng cửa lại." } },
+  { "id": 307, "hanzi": "班", "pinyin": "bān", "meaning": "lớp", "example": { "hanzi": "我们班有二十个学生。", "pinyin": "Wǒmen bān yǒu èrshí gè xuésheng.", "meaning": "Lớp chúng tôi có 20 học sinh." } },
+  { "id": 308, "hanzi": "搬", "pinyin": "bān", "meaning": "dọn, chuyển", "example": { "hanzi": "他下个月搬家。", "pinyin": "Tā xià ge yuè bānjiā.", "meaning": "Tháng sau anh ấy chuyển nhà." } },
+  { "id": 309, "hanzi": "半", "pinyin": "bàn", "meaning": "một nửa", "example": { "hanzi": "现在是三点半。", "pinyin": "Xiànzài shì sān diǎn bàn.", "meaning": "Bây giờ là ba rưỡi." } },
+  { "id": 310, "hanzi": "办法", "pinyin": "bànfǎ", "meaning": "biện pháp", "example": { "hanzi": "你有什么好办法吗？", "pinyin": "Nǐ yǒu shénme hǎo bànfǎ ma?", "meaning": "Bạn có biện pháp nào hay không?" } }
+]

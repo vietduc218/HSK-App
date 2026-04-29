@@ -1,0 +1,12 @@
+[
+  { "id": 151, "hanzi": "吧", "pinyin": "ba", "meaning": "trợ từ ngữ khí", "example": { "hanzi": "我们走吧。", "pinyin": "Wǒmen zǒu ba.", "meaning": "Chúng ta đi thôi." } },
+  { "id": 152, "hanzi": "白", "pinyin": "bái", "meaning": "trắng", "example": { "hanzi": "这件衣服是白色的。", "pinyin": "Zhè jiàn yīfu shì báisè de.", "meaning": "Bộ quần áo này màu trắng." } },
+  { "id": 153, "hanzi": "百", "pinyin": "bǎi", "meaning": "trăm", "example": { "hanzi": "这本书一百块钱。", "pinyin": "Zhè běn shū yìbǎi kuài qián.", "meaning": "Quyển sách này 100 đồng." } },
+  { "id": 154, "hanzi": "帮助", "pinyin": "bāngzhù", "meaning": "giúp đỡ", "example": { "hanzi": "谢谢你的帮助。", "pinyin": "Xièxie nǐ de bāngzhù.", "meaning": "Cảm ơn sự giúp đỡ của bạn." } },
+  { "id": 155, "hanzi": "报纸", "pinyin": "bàozhǐ", "meaning": "báo", "example": { "hanzi": "我每天都读报纸。", "pinyin": "Wǒ měitiān dōu dú bàozhǐ.", "meaning": "Tôi đọc báo mỗi ngày." } },
+  { "id": 156, "hanzi": "比", "pinyin": "bǐ", "meaning": "so với", "example": { "hanzi": "他比我高。", "pinyin": "Tā bǐ wǒ gāo.", "meaning": "Anh ấy cao hơn tôi." } },
+  { "id": 157, "hanzi": "别", "pinyin": "bié", "meaning": "đừng", "example": { "hanzi": "别说话。", "pinyin": "Bié shuōhuà.", "meaning": "Đừng nói chuyện." } },
+  { "id": 158, "hanzi": "长", "pinyin": "cháng", "meaning": "dài", "example": { "hanzi": "这条路很长。", "pinyin": "Zhè tiáo lù hěn cháng.", "meaning": "Con đường này rất dài." } },
+  { "id": 159, "hanzi": "唱歌", "pinyin": "chànggē", "meaning": "hát", "example": { "hanzi": "她喜欢唱歌。", "pinyin": "Tā xǐhuan chànggē.", "meaning": "Cô ấy thích hát." } },
+  { "id": 160, "hanzi": "出", "pinyin": "chū", "meaning": "ra", "example": { "hanzi": "他出去了。", "pinyin": "Tā chūqù le.", "meaning": "Anh ấy ra ngoài rồi." } }
+]

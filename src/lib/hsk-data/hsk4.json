@@ -1,0 +1,12 @@
+[
+  { "id": 601, "hanzi": "爱情", "pinyin": "àiqíng", "meaning": "tình yêu", "example": { "hanzi": "这是一个感人的爱情故事。", "pinyin": "Zhè shì yí ge gǎnrén de àiqíng gùshi.", "meaning": "Đây là một câu chuyện tình yêu cảm động." } },
+  { "id": 602, "hanzi": "安排", "pinyin": "ānpái", "meaning": "sắp xếp", "example": { "hanzi": "下午的会议，你安排好了吗？", "pinyin": "Xiàwǔ de huìyì, nǐ ānpái hǎo le ma?", "meaning": "Cuộc họp buổi chiều bạn đã sắp xếp xong chưa?" } },
+  { "id": 603, "hanzi": "安全", "pinyin": "ānquán", "meaning": "an toàn", "example": { "hanzi": "请注意安全。", "pinyin": "Qǐng zhùyì ānquán.", "meaning": "Xin hãy chú ý an toàn." } },
+  { "id": 604, "hanzi": "按时", "pinyin": "ànshí", "meaning": "đúng giờ", "example": { "hanzi": "你必须按时完成作业。", "pinyin": "Nǐ bìxū ànshí wánchéng zuòyè.", "meaning": "Bạn phải hoàn thành bài tập đúng giờ." } },
+  { "id": 605, "hanzi": "按照", "pinyin": "ànzhào", "meaning": "dựa theo", "example": { "hanzi": "请按照要求做。", "pinyin": "Qǐng ànzhào yāoqiú zuò.", "meaning": "Xin hãy làm theo yêu cầu." } },
+  { "id": 606, "hanzi": "保护", "pinyin": "bǎohù", "meaning": "bảo vệ", "example": { "hanzi": "我们应该保护环境。", "pinyin": "Wǒmen yīnggāi bǎohù huánjìng.", "meaning": "Chúng ta nên bảo vệ môi trường." } },
+  { "id": 607, "hanzi": "保证", "pinyin": "bǎozhèng", "meaning": "bảo đảm", "example": { "hanzi": "我保证以后不再迟到。", "pinyin": "Wǒ bǎozhèng yǐhòu búzài chídào.", "meaning": "Tôi đảm bảo sau này sẽ không đến muộn nữa." } },
+  { "id": 608, "hanzi": "报名", "pinyin": "bàomíng", "meaning": "đăng ký", "example": { "hanzi": "你报名参加比赛了吗？", "pinyin": "Nǐ bàomíng cānjiā bǐsài le ma?", "meaning": "Bạn đã đăng ký tham gia cuộc thi chưa?" } },
+  { "id": 609, "hanzi": "抱", "pinyin": "bào", "meaning": "ôm", "example": { "hanzi": "妈妈抱着孩子。", "pinyin": "Māma bàozhe háizi.", "meaning": "Mẹ đang ôm con." } },
+  { "id": 610, "hanzi": "抱歉", "pinyin": "bàoqiàn", "meaning": "xin lỗi", "example": { "hanzi": "非常抱歉，我迟到了。", "pinyin": "Fēicháng bàoqiàn, wǒ chídào le.", "meaning": "Vô cùng xin lỗi, tôi đến muộn rồi." } }
+]

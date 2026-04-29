@@ -1,0 +1,12 @@
+[
+  { "id": 1201, "hanzi": "哎哟", "pinyin": "āiyō", "meaning": "ái chà, ôi", "example": { "hanzi": "哎哟，我的头好疼！", "pinyin": "Āiyō, wǒ de tóu hǎo téng!", "meaning": "Ôi, đầu tôi đau quá!" } },
+  { "id": 1202, "hanzi": "唉", "pinyin": "ài", "meaning": "haiz (thở dài)", "example": { "hanzi": "唉，真没办法。", "pinyin": "Ài, zhēn méi bànfǎ.", "meaning": "Haiz, thật hết cách." } },
+  { "id": 1203, "hanzi": "爱护", "pinyin": "àihù", "meaning": "yêu quý, bảo vệ", "example": { "hanzi": "我们要爱护公共财物。", "pinyin": "Wǒmen yào àihù gōnggòng cáiwù.", "meaning": "Chúng ta phải giữ gìn của công." } },
+  { "id": 1204, "hanzi": "爱惜", "pinyin": "àixī", "meaning": "tiết kiệm, quý trọng", "example": { "hanzi": "请爱惜粮食。", "pinyin": "Qǐng àixī liángshi.", "meaning": "Xin hãy tiết kiệm lương thực." } },
+  { "id": 1205, "hanzi": "爱心", "pinyin": "àixīn", "meaning": "lòng yêu thương", "example": { "hanzi": "他是一个很有爱心的人。", "pinyin": "Tā shì yí ge hěn yǒu àixīn de rén.", "meaning": "Anh ấy là một người rất có lòng yêu thương." } },
+  { "id": 1206, "hanzi": "安慰", "pinyin": "ānwèi", "meaning": "an ủi", "example": { "hanzi": "她需要别人的安慰。", "pinyin": "Tā xūyào biérén de ānwèi.", "meaning": "Cô ấy cần sự an ủi của người khác." } },
+  { "id": 1207, "hanzi": "安装", "pinyin": "ānzhuāng", "meaning": "lắp đặt", "example": { "hanzi": "工人正在安装空调。", "pinyin": "Gōngrén zhèngzài ānzhuāng kōngtiáo.", "meaning": "Công nhân đang lắp đặt máy điều hòa." } },
+  { "id": 1208, "hanzi": "岸", "pinyin": "àn", "meaning": "bờ", "example": { "hanzi": "我们坐在河岸上。", "pinyin": "Wǒmen zuò zài hé'àn shang.", "meaning": "Chúng tôi ngồi trên bờ sông." } },
+  { "id": 1209, "hanzi": "把握", "pinyin": "bǎwò", "meaning": "nắm chắc", "example": { "hanzi": "我有把握能完成这个任务。", "pinyin": "Wǒ yǒu bǎwò néng wánchéng zhège rènwu.", "meaning": "Tôi nắm chắc có thể hoàn thành nhiệm vụ này." } },
+  { "id": 1210, "hanzi": "摆", "pinyin": "bǎi", "meaning": "bày, đặt", "example": { "hanzi": "桌子上摆着很多花。", "pinyin": "Zhuōzi shang bǎizhe hěn duō huā.", "meaning": "Trên bàn bày rất nhiều hoa." } }
+]
