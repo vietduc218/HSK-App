@@ -98,7 +98,8 @@ export function QuizClient({ words, level }: QuizClientProps) {
 
   useEffect(() => {
     const generateQuestions = () => {
-      const quizWords = shuffleArray(words).slice(0, 10);
+      // Create a copy before shuffling to avoid mutating the original 'words' prop
+      const quizWords = shuffleArray([...words]).slice(0, 10);
       const allQuestionTypes: QuestionType[] = [
         "meaning_for_hanzi",
         "hanzi_for_audio",
@@ -179,7 +180,7 @@ export function QuizClient({ words, level }: QuizClientProps) {
     if (words && words.length >= 4) {
       generateQuestions();
     }
-  }, [words, setScores, alias]);
+  }, [words]); // Only re-generate questions when the 'words' prop changes.
 
   const speak = useCallback((text: string) => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
