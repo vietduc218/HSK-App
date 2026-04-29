@@ -19,7 +19,7 @@ export function StrokeOrderDialog({ character }: StrokeOrderDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
   // Use the first character for multi-character words
   const displayChar = character.charAt(0);
-  const strokeURL = `https://www.hanzistroke.com/${displayChar}`;
+  const strokeURL = `https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=${displayChar}`;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -29,18 +29,18 @@ export function StrokeOrderDialog({ character }: StrokeOrderDialogProps) {
           Thứ tự nét
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md w-full p-0">
-        <DialogHeader className="p-6 pb-0">
+      <DialogContent className="max-w-3xl w-full h-[85vh] flex flex-col p-0">
+        <DialogHeader className="p-4">
           <DialogTitle>Thứ tự nét chữ: {displayChar}</DialogTitle>
         </DialogHeader>
-        <div className="aspect-square w-full">
-            {isOpen && (
-                 <iframe
-                    src={strokeURL}
-                    title={`Stroke order for ${displayChar}`}
-                    className="w-full h-full border-0"
-                />
-            )}
+        <div className="flex-1 border-t">
+          {isOpen && (
+            <iframe
+              src={strokeURL}
+              title={`Stroke order for ${displayChar}`}
+              className="w-full h-full border-0"
+            />
+          )}
         </div>
       </DialogContent>
     </Dialog>
