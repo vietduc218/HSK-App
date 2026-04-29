@@ -10,9 +10,8 @@ import {
 } from "@/components/ui/card";
 import { HSKWord } from "@/lib/types";
 import { Button } from "../ui/button";
-import { Volume2, Text, FilePenLine } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import { StrokeOrderDialog } from "./stroke-order-dialog";
-import { AiExampleView } from "./ai-example-view";
 
 type WordCardProps = {
   word: HSKWord;
@@ -52,13 +51,6 @@ export function WordCard({ word }: WordCardProps) {
       </CardContent>
       <CardFooter className="flex-wrap gap-2">
         <StrokeOrderDialog character={word.hanzi} />
-        <AiExampleView
-          word={{
-            chineseCharacter: word.hanzi,
-            pinyin: word.pinyin,
-            vietnameseMeaning: word.meaning,
-          }}
-        />
       </CardFooter>
     </Card>
   );
