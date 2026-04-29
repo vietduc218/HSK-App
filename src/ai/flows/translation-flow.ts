@@ -6,43 +6,23 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
-
-// Schema for generating a new translation challenge
-export const GenerateTranslationChallengeInputSchema = z.object({
-  topic: z.string().describe('The topic for the text, e.g., "daily life", "technology", "travel".'),
-  level: z.string().describe('The HSK level for the text, e.g., "HSK 3".'),
-});
-export type GenerateTranslationChallengeInput = z.infer<typeof GenerateTranslationChallengeInputSchema>;
-
-export const GenerateTranslationChallengeOutputSchema = z.object({
-  chineseText: z.string().describe('The generated Chinese text for translation.'),
-  pinyin: z.string().describe('The Pinyin transcription of the Chinese text.'),
-});
-export type GenerateTranslationChallengeOutput = z.infer<typeof GenerateTranslationChallengeOutputSchema>;
-
-
-// Schema for evaluating a translation
-export const EvaluateTranslationAttemptInputSchema = z.object({
-  chineseText: z.string().describe('The original Chinese text.'),
-  userTranslation: z.string().describe("The user's Vietnamese translation."),
-});
-export type EvaluateTranslationAttemptInput = z.infer<typeof EvaluateTranslationAttemptInputSchema>;
-
-export const EvaluateTranslationAttemptOutputSchema = z.object({
-  score: z.number().min(0).max(100).describe('A score from 0-100 for the translation accuracy and fluency.'),
-  feedback: z.string().describe('Constructive feedback on the translation, explaining what is good and what can be improved.'),
-  suggestedTranslation: z.string().describe('A natural and accurate Vietnamese translation of the original text.'),
-});
-export type EvaluateTranslationAttemptOutput = z.infer<typeof EvaluateTranslationAttemptOutputSchema>;
-
+import {
+  EvaluateTranslationAttemptInputSchema,
+  type EvaluateTranslationAttemptInput,
+  EvaluateTranslationAttemptOutputSchema,
+  type EvaluateTranslationAttemptOutput,
+  GenerateTranslationChallengeInputSchema,
+  type GenerateTranslationChallengeInput,
+  GenerateTranslationChallengeOutputSchema,
+  type GenerateTranslationChallengeOutput,
+} from '@/ai/flows/translation-schema';
 
 // --- Flow for generating content ---
 const generateChallengePrompt = ai.definePrompt({
-    name: 'generateTranslationChallengePrompt',
-    input: { schema: GenerateTranslationChallengeInputSchema },
-    output: { schema: GenerateTranslationChallengeOutputSchema },
-    prompt: `Bạn là một giáo viên dạy tiếng Trung. Hãy tạo một đoạn văn ngắn hoặc đoạn hội thoại bằng tiếng Trung (khoảng 3-5 câu) về chủ đề '{{{topic}}}' ở trình độ '{{{level}}}'.
+  name: 'generateTranslationChallengePrompt',
+  input: { schema: GenerateTranslationChallengeInputSchema },
+  output: { schema: GenerateTranslationChallengeOutputSchema },
+  prompt: `Bạn là một giáo viên dạy tiếng Trung. Hãy tạo một đoạn văn ngắn hoặc đoạn hội thoại bằng tiếng Trung (khoảng 3-5 câu) về chủ đề '{{{topic}}}' ở trình độ '{{{level}}}'.
     Đoạn văn phải tự nhiên và phù hợp cho người học tiếng Việt.
     Cung cấp cả văn bản tiếng Trung và phiên âm Pinyin tương ứng.`,
 });
@@ -59,17 +39,18 @@ const generateTranslationChallengeFlow = ai.defineFlow(
   }
 );
 
-export async function generateTranslationChallenge(input: GenerateTranslationChallengeInput): Promise<GenerateTranslationChallengeOutput> {
+export async function generateTranslationChallenge(
+  input: GenerateTranslationChallengeInput
+): Promise<GenerateTranslationChallengeOutput> {
   return generateTranslationChallengeFlow(input);
 }
 
-
 // --- Flow for evaluating translation ---
 const evaluateTranslationPrompt = ai.definePrompt({
-    name: 'evaluateTranslationPrompt',
-    input: { schema: EvaluateTranslationAttemptInputSchema },
-    output: { schema: EvaluateTranslationAttemptOutputSchema },
-    prompt: `Bạn là một chuyên gia dịch thuật và giáo viên dạy tiếng Trung-Việt.
+  name: 'evaluateTranslationPrompt',
+  input: { schema: EvaluateTranslationAttemptInputSchema },
+  output: { schema: EvaluateTranslationAttemptOutputSchema },
+  prompt: `Bạn là một chuyên gia dịch thuật và giáo viên dạy tiếng Trung-Việt.
     Nhiệm vụ của bạn là đánh giá bản dịch của người học từ tiếng Trung sang tiếng Việt.
 
     Văn bản gốc tiếng Trung:
@@ -104,6 +85,8 @@ const evaluateTranslationAttemptFlow = ai.defineFlow(
   }
 );
 
-export async function evaluateTranslationAttempt(input: EvaluateTranslationAttemptInput): Promise<EvaluateTranslationAttemptOutput> {
+export async function evaluateTranslationAttempt(
+  input: EvaluateTranslationAttemptInput
+): Promise<EvaluateTranslationAttemptOutput> {
   return evaluateTranslationAttemptFlow(input);
 }

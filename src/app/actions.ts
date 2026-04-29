@@ -4,9 +4,11 @@ import { generateAdvancedExamples } from "@/ai/flows/generate-advanced-examples"
 import {
   generateTranslationChallenge,
   evaluateTranslationAttempt,
+} from "@/ai/flows/translation-flow";
+import {
   type GenerateTranslationChallengeInput,
   type EvaluateTranslationAttemptInput,
-} from "@/ai/flows/translation-flow";
+} from "@/ai/flows/translation-schema";
 import { z } from "zod";
 
 const hskWordSchema = z.object({
