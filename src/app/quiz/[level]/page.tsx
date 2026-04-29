@@ -42,7 +42,7 @@ export default function QuizPage({ params }: QuizPageProps) {
   return (
     <div className="flex flex-col w-full h-full">
        <PageHeader title={`Quiz HSK Cấp độ ${level}`} description="Chọn nghĩa tiếng Việt đúng cho mỗi từ."/>
-       <div className="flex-grow p-4 md:p-6 flex items-center justify-center">
+       <div className="flex-grow p-4 md:p-6 grid place-items-center">
             <QuizClient words={words} level={parseInt(level, 10)} />
        </div>
     </div>
