@@ -12,7 +12,7 @@ import {
   SidebarMenuSubItem,
   SidebarMenuSubButton,
 } from "@/components/ui/sidebar";
-import { Home, Book, BrainCircuit, GraduationCap, Languages } from "lucide-react";
+import { Home, Book, BrainCircuit, GraduationCap, Languages, Rocket } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
@@ -60,6 +60,19 @@ export function MainSidebar() {
               <Link href="/translate">
                 <Languages />
                 <span>Dịch thuật</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/deploy"}
+              tooltip="Triển khai"
+            >
+              <Link href="/deploy">
+                <Rocket />
+                <span>Triển khai</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
