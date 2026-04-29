@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Github } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 
 export const metadata = {
   title: "Triển khai ứng dụng | HSK Viet Học",
@@ -48,31 +49,64 @@ export default function DeployPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
                 <Github />
-                Lưu trữ mã nguồn trên GitHub
+                Lưu trữ & Sao chép mã nguồn lên GitHub
             </CardTitle>
             <CardDescription>
-              GitHub là một nền tảng để lưu trữ mã nguồn của bạn, theo dõi các thay đổi và cộng tác với người khác. Nó không phải là nơi để chạy ứng dụng web của bạn.
+              GitHub là nền tảng để lưu trữ mã nguồn, theo dõi thay đổi và làm việc nhóm. Đây là cách bạn có thể sao chép toàn bộ dự án này vào tài khoản GitHub của riêng mình.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <h3 className="text-lg font-semibold mb-2">Sự khác biệt giữa GitHub và Firebase Hosting:</h3>
+              <h3 className="text-lg font-semibold mb-2">Tại sao cần GitHub?</h3>
               <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                <li><strong>GitHub:</strong> Dùng để lưu trữ và quản lý **mã nguồn**. Khi bạn đẩy mã lên GitHub, bạn đang tạo một bản sao lưu và lịch sử các thay đổi của dự án. Điều này rất hữu ích để làm việc nhóm và đảm bảo an toàn cho mã của bạn.</li>
-                <li><strong>Firebase Hosting:</strong> Dùng để **chạy ứng dụng** của bạn trên internet để mọi người có thể truy cập. Quá trình triển khai ("Publish") sẽ lấy mã nguồn của bạn, xây dựng nó thành một ứng dụng web hoàn chỉnh và đưa nó lên mạng.</li>
+                <li><strong>Lưu trữ an toàn:</strong> Tạo một bản sao lưu cho mã nguồn của bạn trên đám mây.</li>
+                <li><strong>Lịch sử thay đổi:</strong> Theo dõi mọi thay đổi bạn đã thực hiện, giúp bạn dễ dàng quay lại phiên bản cũ nếu cần.</li>
+                <li><strong>Hợp tác:</strong> Dễ dàng làm việc cùng người khác trên cùng một dự án.</li>
+                <li><strong>Trình diễn kỹ năng:</strong> Một tài khoản GitHub hoạt động là một portfolio tuyệt vời cho các nhà phát triển.</li>
               </ul>
             </div>
-            <div className="p-4 bg-secondary rounded-lg">
-                <h3 className="text-lg font-semibold mb-2">Quy trình làm việc được đề xuất:</h3>
-                <ol className="list-decimal list-inside space-y-2">
-                    <li>Làm việc và thay đổi mã nguồn trong Firebase Studio.</li>
-                    <li>Sử dụng các công cụ tích hợp (hoặc dòng lệnh git) để đẩy (push) mã nguồn của bạn lên một kho lưu trữ (repository) trên GitHub để lưu trữ.</li>
-                    <li>Khi bạn đã sẵn sàng chia sẻ ứng dụng của mình, hãy nhấp vào nút **"Publish"** để triển khai nó lên Firebase Hosting.</li>
-                </ol>
-            </div>
-             <p className="text-sm text-muted-foreground">
-                Tóm lại, hãy nghĩ về GitHub như là "ngân hàng" cho mã nguồn của bạn, và Firebase Hosting là "sân khấu" để trình diễn ứng dụng của bạn cho cả thế giới.
+            
+            <Separator className="my-6" />
+
+            <div>
+              <h3 className="text-lg font-semibold mb-2">Cách đưa mã nguồn lên GitHub</h3>
+              <p className="text-muted-foreground mb-4">
+                Quá trình này sử dụng một công cụ dòng lệnh tên là `git`. Hầu hết các môi trường phát triển, bao gồm cả Firebase Studio, đều có giao diện đồ họa hoặc cửa sổ terminal tích hợp để thực hiện các bước này.
               </p>
+              <ol className="list-decimal list-inside space-y-6">
+                  <li>
+                      <strong>Tạo một kho lưu trữ mới trên GitHub:</strong>
+                      <ul className="list-disc list-inside ml-6 mt-2 text-muted-foreground space-y-1">
+                          <li>Truy cập <a href="https://github.com/new" target="_blank" rel="noopener noreferrer" className="text-primary underline">github.com/new</a>.</li>
+                          <li>Đặt tên cho kho lưu trữ của bạn.</li>
+                          <li>Chọn "Private" nếu bạn muốn mã nguồn là riêng tư.</li>
+                          <li><strong>Quan trọng:</strong> Không chọn khởi tạo với tệp README, .gitignore, hoặc license. Kho lưu trữ phải hoàn toàn trống.</li>
+                          <li>Sao chép lại URL của kho lưu trữ (ví dụ: <code className="bg-muted px-1 py-0.5 rounded text-sm">https://github.com/your-username/your-repo-name.git</code>).</li>
+                      </ul>
+                  </li>
+                  <li>
+                      <strong>Thiết lập trong Firebase Studio:</strong>
+                      <ul className="list-disc list-inside ml-6 mt-2 text-muted-foreground">
+                          <li>Tìm một cửa sổ "Terminal" (dòng lệnh) tích hợp trong giao diện của Firebase Studio. Các lệnh dưới đây sẽ được chạy trong đó.</li>
+                      </ul>
+                  </li>
+                  <li>
+                      <strong>Chạy các lệnh Git trong Terminal:</strong>
+                      <p className="text-muted-foreground mt-2 mb-2">Dán các lệnh sau vào terminal, thay thế `[URL_KHO_LƯU_TRỮ_CỦA_BẠN]` bằng URL bạn đã sao chép từ GitHub.</p>
+                      <div className="bg-muted p-4 rounded-lg text-sm overflow-x-auto font-mono">
+                          git init -b main<br/>
+                          git add .<br/>
+                          git commit -m "Dự án ban đầu"<br/>
+                          git remote add origin [URL_KHO_LƯU_TRỮ_CỦA_BẠN]<br/>
+                          git push -u origin main
+                      </div>
+                      <p className="mt-2 text-xs text-muted-foreground">Lưu ý: Nếu lệnh `git push` bị lỗi, có thể do nhánh chính trên GitHub có tên là `master` thay vì `main`. Hãy thử thay `main` bằng `master` trong lệnh cuối cùng.</p>
+                  </li>
+              </ol>
+              <p className="mt-6 text-sm text-muted-foreground">
+                  **Quan trọng:** Là một AI, tôi không thể chạy các lệnh này thay bạn. Firebase Studio có thể có các công cụ giao diện "Source Control" để đơn giản hóa quá trình này, nhưng các lệnh trên là phương pháp phổ quát và hiệu quả nhất.
+              </p>
+            </div>
           </CardContent>
         </Card>
 
