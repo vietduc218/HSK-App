@@ -43,7 +43,7 @@ export function TranslateClient() {
   const [isEvaluating, startEvaluating] = useTransition();
   const { toast } = useToast();
 
-  const [topic, setTopic] = useState("daily life");
+  const [topic, setTopic] = useState("Đời sống");
   const [level, setLevel] = useState("HSK 3");
 
   const [challenge, setChallenge] = useState<Challenge | null>(null);
@@ -118,11 +118,11 @@ export function TranslateClient() {
                 <SelectValue placeholder="Chọn chủ đề" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="daily life">Đời sống</SelectItem>
-                <SelectItem value="technology">Công nghệ</SelectItem>
-                <SelectItem value="travel">Du lịch</SelectItem>
-                <SelectItem value="work">Công việc</SelectItem>
-                <SelectItem value="culture">Văn hóa</SelectItem>
+                <SelectItem value="Đời sống">Đời sống</SelectItem>
+                <SelectItem value="Công nghệ">Công nghệ</SelectItem>
+                <SelectItem value="Du lịch">Du lịch</SelectItem>
+                <SelectItem value="Công việc">Công việc</SelectItem>
+                <SelectItem value="Văn hóa">Văn hóa</SelectItem>
               </SelectContent>
             </Select>
           </div>
