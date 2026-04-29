@@ -1,0 +1,5 @@
+[
+  { "id": 2501, "hanzi": "阿姨", "pinyin": "āyí", "meaning": "cô, dì (cách gọi thân mật)", "example": { "hanzi": "我的阿姨对我很好。", "pinyin": "Wǒ de āyí duì wǒ hěn hǎo.", "meaning": "Dì của tôi rất tốt với tôi." } },
+  { "id": 2502, "hanzi": "啊", "pinyin": "a", "meaning": "a (trợ từ ngữ khí)", "example": { "hanzi": "这儿的风景真美啊！", "pinyin": "Zhèr de fēngjǐng zhēn měi a!", "meaning": "Phong cảnh ở đây thật đẹp!" } },
+  { "id": 2503, "hanzi": "挨", "pinyin": "ái", "meaning": "bị, chịu đựng", "example": { "hanzi": "他因为迟到挨了批评。", "pinyin": "Tā yīnwèi chídào ái le pīpíng.", "meaning": "Anh ấy đã bị phê bình vì đến muộn." } }
+]

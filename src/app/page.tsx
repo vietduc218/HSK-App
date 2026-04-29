@@ -38,6 +38,12 @@ const hskLevels = [
     description:
       "Đạt 2500 từ để đọc báo, xem phim và diễn đạt ý kiến phức tạp.",
   },
+  {
+    level: 6,
+    title: "HSK Cấp Độ 6",
+    description:
+      "Nắm vững trên 5000 từ để giao tiếp như người bản xứ.",
+  },
 ];
 
 export default function DashboardPage() {

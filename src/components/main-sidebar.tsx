@@ -18,7 +18,7 @@ import { usePathname } from "next/navigation";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
 import { useState } from "react";
 
-const hskLevels = [1, 2, 3, 4, 5];
+const hskLevels = [1, 2, 3, 4, 5, 6];
 
 export function MainSidebar() {
   const pathname = usePathname();

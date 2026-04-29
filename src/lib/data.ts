@@ -4,6 +4,7 @@ import hsk2 from "./hsk-data/hsk2.json";
 import hsk3 from "./hsk-data/hsk3.json";
 import hsk4 from "./hsk-data/hsk4.json";
 import hsk5 from "./hsk-data/hsk5.json";
+import hsk6 from "./hsk-data/hsk6.json";
 
 const allWords: Record<string, HSKWord[]> = {
   "1": hsk1,
@@ -11,6 +12,7 @@ const allWords: Record<string, HSKWord[]> = {
   "3": hsk3,
   "4": hsk4,
   "5": hsk5,
+  "6": hsk6,
 };
 
 export function getHskWordsByLevel(level: string | number): HSKWord[] {
