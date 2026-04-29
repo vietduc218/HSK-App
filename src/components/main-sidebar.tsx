@@ -17,7 +17,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
 import { useState } from "react";
-import { Button } from "./ui/button";
 
 const hskLevels = [1, 2, 3, 4, 5];
 
@@ -30,9 +29,7 @@ export function MainSidebar() {
     <Sidebar>
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-2">
-            <Button variant='ghost' size='icon' className="md:hidden">
-                <SidebarTrigger />
-            </Button>
+            <SidebarTrigger className="md:hidden" />
             <GraduationCap className="w-8 h-8 text-primary" />
             <div className="group-data-[collapsed=icon]:hidden">
                 <h1 className="text-xl font-semibold">HSK Viet Học</h1>
