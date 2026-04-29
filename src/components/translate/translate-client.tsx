@@ -36,6 +36,7 @@ type Evaluation = {
   score: number;
   feedback: string;
   suggestedTranslation: string;
+  referenceTranslation: string;
 };
 
 export function TranslateClient() {
@@ -88,6 +89,7 @@ export function TranslateClient() {
           score: result.score!,
           feedback: result.feedback!,
           suggestedTranslation: result.suggestedTranslation!,
+          referenceTranslation: result.referenceTranslation!,
         });
       } else {
         toast({
@@ -107,7 +109,7 @@ export function TranslateClient() {
         <CardHeader>
           <CardTitle>Tùy chỉnh</CardTitle>
           <CardDescription>
-            Chọn chủ đề và trình độ để AI tạo đoạn văn phù hợp.
+            Chọn chủ đề và trình độ để tạo đoạn văn phù hợp.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid sm:grid-cols-3 gap-4">
@@ -206,7 +208,7 @@ export function TranslateClient() {
               <CardHeader>
                   <CardTitle>Kết quả đánh giá</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-6">
                   <div>
                       <h4 className="font-semibold text-lg">Điểm số của bạn</h4>
                       <p className={cn("text-5xl font-bold mt-1", evaluation.score > 70 ? "text-green-500" : "text-amber-500")}>{evaluation.score} / 100</p>
@@ -219,9 +221,15 @@ export function TranslateClient() {
                       </div>
                   </div>
                   <Separator />
-                  <div>
-                      <h4 className="font-semibold text-lg">Bản dịch gợi ý</h4>
-                      <p className="mt-2 p-4 bg-secondary rounded-lg">{evaluation.suggestedTranslation}</p>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <h4 className="font-semibold text-lg">Bản dịch gợi ý (AI)</h4>
+                        <p className="mt-2 p-4 bg-secondary rounded-lg">{evaluation.suggestedTranslation}</p>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-lg">Đáp án tham khảo</h4>
+                        <p className="mt-2 p-4 bg-secondary rounded-lg">{evaluation.referenceTranslation}</p>
+                    </div>
                   </div>
               </CardContent>
               <CardFooter>

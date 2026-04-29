@@ -16,16 +16,6 @@ export type GenerateTranslationChallengeInput = z.infer<
   typeof GenerateTranslationChallengeInputSchema
 >;
 
-export const GenerateTranslationChallengeOutputSchema = z.object({
-  chineseText: z
-    .string()
-    .describe("The generated Chinese text for translation."),
-  pinyin: z.string().describe("The Pinyin transcription of the Chinese text."),
-});
-export type GenerateTranslationChallengeOutput = z.infer<
-  typeof GenerateTranslationChallengeOutputSchema
->;
-
 // Schema for evaluating a translation
 export const EvaluateTranslationAttemptInputSchema = z.object({
   chineseText: z.string().describe("The original Chinese text."),

@@ -2,13 +2,13 @@
 
 import { generateAdvancedExamples } from "@/ai/flows/generate-advanced-examples";
 import {
-  generateTranslationChallenge,
   evaluateTranslationAttempt,
 } from "@/ai/flows/translation-flow";
 import {
   type GenerateTranslationChallengeInput,
   type EvaluateTranslationAttemptInput,
 } from "@/ai/flows/translation-schema";
+import { getStaticTranslationChallenge, findChallengeByText } from "@/lib/translation-challenges";
 import { z } from "zod";
 
 const hskWordSchema = z.object({
@@ -56,14 +56,18 @@ export async function getTranslationChallenge(
     throw new Error("Invalid input for generating translation challenge");
   }
 
-  try {
-    const result = await generateTranslationChallenge(validatedInput.data);
-    return { success: true, ...result };
-  } catch (error) {
-    console.error("AI translation challenge generation failed:", error);
+  const challenge = getStaticTranslationChallenge(validatedInput.data);
+
+  if (challenge) {
+    return {
+      success: true,
+      chineseText: challenge.chineseText,
+      pinyin: challenge.pinyin,
+    };
+  } else {
     return {
       success: false,
-      error: "Không thể tạo nội dung dịch. Vui lòng thử lại.",
+      error: "Không tìm thấy nội dung dịch phù hợp. Vui lòng thử lại.",
     };
   }
 }
@@ -89,8 +93,16 @@ export async function getTranslationEvaluation(
   }
 
   try {
-    const result = await evaluateTranslationAttempt(validatedInput.data);
-    return { success: true, ...result };
+    const [aiResult, referenceChallenge] = await Promise.all([
+      evaluateTranslationAttempt(validatedInput.data),
+      findChallengeByText(validatedInput.data.chineseText)
+    ]);
+    
+    return { 
+      success: true, 
+      ...aiResult,
+      referenceTranslation: referenceChallenge?.vietnamese || 'Không tìm thấy bản dịch gốc.'
+    };
   } catch (error) {
     console.error("AI translation evaluation failed:", error);
     return {

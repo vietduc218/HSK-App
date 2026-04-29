@@ -1,7 +1,6 @@
 'use server';
 /**
  * @fileOverview Genkit flows for the translation practice mode.
- * - generateTranslationChallenge: Creates a new Chinese text for the user to translate.
  * - evaluateTranslationAttempt: Evaluates the user's translation and provides feedback.
  */
 
@@ -11,39 +10,8 @@ import {
   type EvaluateTranslationAttemptInput,
   EvaluateTranslationAttemptOutputSchema,
   type EvaluateTranslationAttemptOutput,
-  GenerateTranslationChallengeInputSchema,
-  type GenerateTranslationChallengeInput,
-  GenerateTranslationChallengeOutputSchema,
-  type GenerateTranslationChallengeOutput,
 } from '@/ai/flows/translation-schema';
 
-// --- Flow for generating content ---
-const generateChallengePrompt = ai.definePrompt({
-  name: 'generateTranslationChallengePrompt',
-  input: { schema: GenerateTranslationChallengeInputSchema },
-  output: { schema: GenerateTranslationChallengeOutputSchema },
-  prompt: `Bạn là một giáo viên dạy tiếng Trung. Hãy tạo một đoạn văn ngắn hoặc đoạn hội thoại bằng tiếng Trung (khoảng 3-5 câu) về chủ đề '{{{topic}}}' ở trình độ '{{{level}}}'.
-    Đoạn văn phải tự nhiên và phù hợp cho người học tiếng Việt.
-    Cung cấp cả văn bản tiếng Trung và phiên âm Pinyin tương ứng.`,
-});
-
-const generateTranslationChallengeFlow = ai.defineFlow(
-  {
-    name: 'generateTranslationChallengeFlow',
-    inputSchema: GenerateTranslationChallengeInputSchema,
-    outputSchema: GenerateTranslationChallengeOutputSchema,
-  },
-  async (input) => {
-    const { output } = await generateChallengePrompt(input);
-    return output!;
-  }
-);
-
-export async function generateTranslationChallenge(
-  input: GenerateTranslationChallengeInput
-): Promise<GenerateTranslationChallengeOutput> {
-  return generateTranslationChallengeFlow(input);
-}
 
 // --- Flow for evaluating translation ---
 const evaluateTranslationPrompt = ai.definePrompt({
