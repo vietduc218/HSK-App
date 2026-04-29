@@ -19,7 +19,7 @@ export function StrokeOrderDialog({ character }: StrokeOrderDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
   // Use the first character for multi-character words
   const displayChar = character.charAt(0);
-  const strokeURL = `https://www.hanzishacer.com/anim/${displayChar}`;
+  const strokeURL = `https://zhtools.org/anim/${displayChar}`;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
