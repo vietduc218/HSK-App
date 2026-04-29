@@ -90,6 +90,7 @@ export function QuizClient({ words, level }: QuizClientProps) {
   const [typedAnswer, setTypedAnswer] = useState("");
   const [score, setScore] = useState(0);
   const [isAnswered, setIsAnswered] = useState(false);
+  const [isCorrect, setIsCorrect] = useState(false);
   const [quizFinished, setQuizFinished] = useState(false);
 
   const [scores, setScores] = useLocalStorage<QuizScore[]>("hsk-scores", []);
@@ -172,12 +173,13 @@ export function QuizClient({ words, level }: QuizClientProps) {
       setIsAnswered(false);
       setSelectedAnswer(null);
       setTypedAnswer("");
+      setIsCorrect(false);
     };
 
     if (words && words.length >= 4) {
       generateQuestions();
     }
-  }, [words]);
+  }, [words, setScores, alias]);
 
   const speak = useCallback((text: string) => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -191,19 +193,20 @@ export function QuizClient({ words, level }: QuizClientProps) {
     if (isAnswered) return;
     
     const currentQuestion = questions[currentQuestionIndex];
-    let isCorrect = false;
+    let correct = false;
 
     if (currentQuestion.questionType === 'pinyin_for_hanzi') {
-        setSelectedAnswer(answer); // for display purposes
-        isCorrect = answer.trim().toLowerCase() === currentQuestion.correctAnswer.toLowerCase();
+        setSelectedAnswer(answer);
+        correct = answer.trim().toLowerCase() === currentQuestion.correctAnswer.toLowerCase();
     } else {
         setSelectedAnswer(answer);
-        isCorrect = answer === currentQuestion.correctAnswer;
+        correct = answer === currentQuestion.correctAnswer;
     }
 
-    if (isCorrect) {
+    if (correct) {
       setScore(score + 1);
     }
+    setIsCorrect(correct);
     setIsAnswered(true);
   };
 
@@ -213,15 +216,18 @@ export function QuizClient({ words, level }: QuizClientProps) {
       setIsAnswered(false);
       setSelectedAnswer(null);
       setTypedAnswer("");
+      setIsCorrect(false);
     } else {
       const finalScore = Math.round((score / questions.length) * 100);
-      const newScore: QuizScore = {
-        level,
-        score: finalScore,
-        date: new Date().toISOString(),
-        alias: alias || "Guest",
-      };
-      setScores([...scores, newScore]);
+      if (alias) {
+        const newScore: QuizScore = {
+            level,
+            score: finalScore,
+            date: new Date().toISOString(),
+            alias: alias,
+        };
+        setScores([...scores, newScore]);
+      }
       setQuizFinished(true);
     }
   };
@@ -288,7 +294,7 @@ export function QuizClient({ words, level }: QuizClientProps) {
             <p className="text-center text-lg font-semibold mb-4">Chọn nghĩa đúng:</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {currentQuestion.options.map((option) => {
-                const isCorrect = option === currentQuestion.correctAnswer;
+                const isCorrectOption = option === currentQuestion.correctAnswer;
                 const isSelected = option === selectedAnswer;
                 return (
                   <Button
@@ -296,15 +302,15 @@ export function QuizClient({ words, level }: QuizClientProps) {
                     variant="outline"
                     className={cn(
                       "h-auto py-4 text-base whitespace-normal justify-center",
-                      isAnswered && isCorrect && "bg-green-100 border-green-500 text-green-800 hover:bg-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-700",
-                      isAnswered && isSelected && !isCorrect && "bg-red-100 border-red-500 text-red-800 hover:bg-red-200 dark:bg-red-900/50 dark:text-red-300 dark:border-red-700"
+                      isAnswered && isCorrectOption && "bg-green-100 border-green-500 text-green-800 hover:bg-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-700",
+                      isAnswered && isSelected && !isCorrectOption && "bg-red-100 border-red-500 text-red-800 hover:bg-red-200 dark:bg-red-900/50 dark:text-red-300 dark:border-red-700"
                     )}
                     onClick={() => handleAnswer(option)}
                     disabled={isAnswered}
                   >
                     {option}
-                    {isAnswered && isCorrect && <CheckCircle className="ml-2 w-5 h-5" />}
-                    {isAnswered && isSelected && !isCorrect && <XCircle className="ml-2 w-5 h-5" />}
+                    {isAnswered && isCorrectOption && <CheckCircle className="ml-2 w-5 h-5" />}
+                    {isAnswered && isSelected && !isCorrectOption && <XCircle className="ml-2 w-5 h-5" />}
                   </Button>
                 );
               })}
@@ -322,7 +328,7 @@ export function QuizClient({ words, level }: QuizClientProps) {
              <p className="text-center text-lg font-semibold mb-4">Nghe và chọn chữ Hán đúng:</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {currentQuestion.options.map((option) => {
-                    const isCorrect = option === currentQuestion.correctAnswer;
+                    const isCorrectOption = option === currentQuestion.correctAnswer;
                     const isSelected = option === selectedAnswer;
                     return (
                         <Button
@@ -330,15 +336,15 @@ export function QuizClient({ words, level }: QuizClientProps) {
                             variant="outline"
                             className={cn(
                             "h-auto py-4 text-2xl font-serif whitespace-normal justify-center",
-                            isAnswered && isCorrect && "bg-green-100 border-green-500 text-green-800 hover:bg-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-700",
-                            isAnswered && isSelected && !isCorrect && "bg-red-100 border-red-500 text-red-800 hover:bg-red-200 dark:bg-red-900/50 dark:text-red-300 dark:border-red-700"
+                            isAnswered && isCorrectOption && "bg-green-100 border-green-500 text-green-800 hover:bg-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-700",
+                            isAnswered && isSelected && !isCorrectOption && "bg-red-100 border-red-500 text-red-800 hover:bg-red-200 dark:bg-red-900/50 dark:text-red-300 dark:border-red-700"
                             )}
                             onClick={() => handleAnswer(option)}
                             disabled={isAnswered}
                         >
                             {option}
-                            {isAnswered && isCorrect && <CheckCircle className="ml-2 w-5 h-5" />}
-                            {isAnswered && isSelected && !isCorrect && <XCircle className="ml-2 w-5 h-5" />}
+                            {isAnswered && isCorrectOption && <CheckCircle className="ml-2 w-5 h-5" />}
+                            {isAnswered && isSelected && !isCorrectOption && <XCircle className="ml-2 w-5 h-5" />}
                         </Button>
                     );
                 })}
@@ -346,7 +352,6 @@ export function QuizClient({ words, level }: QuizClientProps) {
           </>
         );
       case "pinyin_for_hanzi":
-        const isPinyinCorrect = selectedAnswer && (selectedAnswer.trim().toLowerCase() === currentQuestion.correctAnswer.toLowerCase());
         return (
           <>
             <CardTitle className="text-center text-6xl font-serif py-8">
@@ -362,11 +367,6 @@ export function QuizClient({ words, level }: QuizClientProps) {
                 className="text-center text-lg"
               />
               {!isAnswered && <Button type="submit">Kiểm tra</Button>}
-               {isAnswered && (
-                 <div className={cn("p-2 rounded-md w-full text-center font-semibold", isPinyinCorrect ? "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300" : "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300")}>
-                    {isPinyinCorrect ? "Chính xác!" : `Sai rồi! Đáp án đúng: ${currentQuestion.correctAnswer}`}
-                 </div>
-               )}
             </form>
           </>
         );
@@ -379,7 +379,7 @@ export function QuizClient({ words, level }: QuizClientProps) {
              <p className="text-center text-lg font-semibold mb-4">Điền từ còn thiếu vào chỗ trống:</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {currentQuestion.options.map((option) => {
-                const isCorrect = option === currentQuestion.correctAnswer;
+                const isCorrectOption = option === currentQuestion.correctAnswer;
                 const isSelected = option === selectedAnswer;
                 return (
                   <Button
@@ -387,15 +387,15 @@ export function QuizClient({ words, level }: QuizClientProps) {
                     variant="outline"
                     className={cn(
                       "h-auto py-4 text-xl font-serif whitespace-normal justify-center",
-                      isAnswered && isCorrect && "bg-green-100 border-green-500 text-green-800 hover:bg-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-700",
-                      isAnswered && isSelected && !isCorrect && "bg-red-100 border-red-500 text-red-800 hover:bg-red-200 dark:bg-red-900/50 dark:text-red-300 dark:border-red-700"
+                      isAnswered && isCorrectOption && "bg-green-100 border-green-500 text-green-800 hover:bg-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-700",
+                      isAnswered && isSelected && !isCorrectOption && "bg-red-100 border-red-500 text-red-800 hover:bg-red-200 dark:bg-red-900/50 dark:text-red-300 dark:border-red-700"
                     )}
                     onClick={() => handleAnswer(option)}
                     disabled={isAnswered}
                   >
                     {option}
-                    {isAnswered && isCorrect && <CheckCircle className="ml-2 w-5 h-5" />}
-                    {isAnswered && isSelected && !isCorrect && <XCircle className="ml-2 w-5 h-5" />}
+                    {isAnswered && isCorrectOption && <CheckCircle className="ml-2 w-5 h-5" />}
+                    {isAnswered && isSelected && !isCorrectOption && <XCircle className="ml-2 w-5 h-5" />}
                   </Button>
                 );
               })}
@@ -412,16 +412,25 @@ export function QuizClient({ words, level }: QuizClientProps) {
       <CardHeader>
         <Progress value={progressValue} className="mb-4" />
       </CardHeader>
-      <CardContent className="space-y-4">
-        {renderQuestionSpecifics()}
+      <CardContent>
+        <div className="space-y-4">
+            {renderQuestionSpecifics()}
+        </div>
+
         {isAnswered && (
-          <div className="flex flex-col items-center gap-4 pt-4">
-             {currentQuestion.questionType !== 'pinyin_for_hanzi' && (
-                <p className="text-sm">
-                    Đáp án đúng:{" "}
-                    <span className="font-semibold text-primary">{currentQuestion.correctAnswer}</span>
-                </p>
-             )}
+          <div className="flex flex-col items-center gap-4 pt-4 mt-4 border-t">
+             <div className={cn(
+                "w-full p-3 rounded-md text-center font-bold text-lg",
+                isCorrect ? "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300" : "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300"
+             )}>
+                {isCorrect ? "Chính xác!" : "Sai rồi!"}
+             </div>
+            <div className="text-center p-4 bg-secondary rounded-md w-full">
+                <p className="text-lg font-semibold">Đáp án đúng:</p>
+                <p className="text-3xl font-serif text-primary mt-2">{currentQuestion.word.hanzi}</p>
+                <p className="text-muted-foreground text-lg">{currentQuestion.word.pinyin}</p>
+                <p className="font-semibold text-lg">{currentQuestion.word.meaning}</p>
+            </div>
             <Button onClick={handleNext} className="w-full md:w-auto">
               {currentQuestionIndex === questions.length - 1
                 ? "Xem kết quả"
